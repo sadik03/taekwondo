@@ -1,0 +1,1013 @@
+/* VYAN-X Dashboard Styles */
+
+.vyan-dashboard {
+  background: #0a0e14;
+  color: #e5e7eb;
+  min-height: 100vh;
+  padding: 1.5rem;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+}
+
+/* Top Bar */
+.vyan-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  padding: 0.75rem 1rem;
+  background: #151a23;
+  border-radius: 8px;
+}
+
+.vyan-live-match {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: #34d399;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.vyan-live-dot {
+  color: #ef4444;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.vyan-coach {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.vyan-coach-avatar {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #1e2530;
+  border-radius: 50%;
+  font-size: 1.25rem;
+}
+
+.vyan-coach-name {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #f3f4f6;
+}
+
+.vyan-coach-title {
+  font-size: 0.75rem;
+  color: #9ca3af;
+}
+
+/* Match Header */
+.vyan-match-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem;
+  background: #151a23;
+  border-radius: 12px;
+  margin-bottom: 1.5rem;
+  border: 1px solid #1e2530;
+}
+
+.vyan-athlete {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex: 1;
+}
+
+.vyan-athlete.right {
+  flex-direction: row-reverse;
+}
+
+.vyan-athlete img {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  border: 3px solid #34d399;
+}
+
+.vyan-athlete.right img {
+  border-color: #ef4444;
+}
+
+.vyan-athlete-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.vyan-athlete.right .vyan-athlete-info {
+  align-items: flex-end;
+}
+
+.vyan-athlete-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #34d399;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.vyan-athlete-label.opponent {
+  color: #f87171;
+}
+
+.vyan-athlete-name {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: #f3f4f6;
+}
+
+.vyan-athlete-meta {
+  font-size: 0.813rem;
+  color: #9ca3af;
+}
+
+.vyan-score-center {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  flex: 1;
+  justify-content: center;
+}
+
+.vyan-score-left,
+.vyan-score-right {
+  font-size: 4rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.vyan-score-left {
+  color: #3b82f6;
+}
+
+.vyan-score-right {
+  color: #ef4444;
+}
+
+.vyan-round-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.vyan-round {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #9ca3af;
+  text-transform: uppercase;
+}
+
+.vyan-timer {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #34d399;
+}
+
+/* Video Pose Section */
+.vyan-video-section {
+  background: #151a23;
+  border-radius: 12px;
+  padding: 1.5rem;
+  border: 1px solid #1e2530;
+  margin-bottom: 1.5rem;
+}
+
+.vyan-video-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.vyan-video-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #34d399;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.vyan-video-icon {
+  font-size: 1.5rem;
+}
+
+.vyan-video-controls {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.vyan-video-btn {
+  padding: 0.5rem 1rem;
+  background: #1e2530;
+  color: #34d399;
+  border: 1px solid #34d399;
+  border-radius: 6px;
+  font-size: 0.813rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.vyan-video-btn:hover {
+  background: #34d399;
+  color: #0a0e14;
+  transform: translateY(-1px);
+}
+
+.vyan-video-container {
+  position: relative;
+  background: #0a0e14;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 2px solid #1e2530;
+}
+
+.vyan-video-player {
+  width: 100%;
+  height: auto;
+  max-height: 500px;
+  display: block;
+  background: #000;
+}
+
+.vyan-video-info {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.vyan-video-badge {
+  padding: 0.5rem 0.75rem;
+  background: rgba(21, 26, 35, 0.95);
+  border: 1px solid #34d399;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #34d399;
+  backdrop-filter: blur(10px);
+}
+
+.vyan-video-badge.skeleton {
+  border-color: #f59e0b;
+  color: #f59e0b;
+}
+
+.vyan-video-badge.pose {
+  border-color: #3b82f6;
+  color: #3b82f6;
+}
+
+.vyan-video-badge.analysis {
+  border-color: #34d399;
+  color: #34d399;
+}
+
+.vyan-video-debug {
+  margin-top: 0.5rem;
+  padding: 0.5rem;
+  background: #0a0e14;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  color: #6b7280;
+  font-family: monospace;
+  word-break: break-all;
+}
+
+.vyan-video-filename {
+  margin-top: 0.75rem;
+  padding: 0.5rem 1rem;
+  background: #0a0e14;
+  border-radius: 6px;
+  font-size: 0.813rem;
+  color: #9ca3af;
+  text-align: center;
+  border: 1px solid #1e2530;
+}
+
+.vyan-debug-info {
+  padding: 1rem;
+  background: #0a0e14;
+  border-radius: 8px;
+  border: 1px solid #f59e0b;
+  margin-top: 1rem;
+}
+
+.vyan-debug-info p {
+  color: #f59e0b;
+  font-size: 0.875rem;
+  margin-bottom: 0.5rem;
+}
+
+.vyan-debug-info ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+.vyan-debug-info li {
+  color: #9ca3af;
+  font-size: 0.813rem;
+  padding: 0.25rem 0;
+  font-family: monospace;
+}
+
+/* Pose Insights */
+.pose-insights {
+  margin-top: 1.5rem;
+}
+
+.vyan-insights-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+}
+
+.vyan-insight-card {
+  padding: 1rem;
+  background: #0a0e14;
+  border: 1px solid #1e2530;
+  border-radius: 8px;
+  text-align: center;
+  transition: all 0.2s;
+}
+
+.vyan-insight-card:hover {
+  border-color: #34d399;
+  transform: translateY(-2px);
+}
+
+.vyan-insight-icon {
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.vyan-insight-label {
+  font-size: 0.75rem;
+  color: #9ca3af;
+  margin-bottom: 0.25rem;
+}
+
+.vyan-insight-value {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #34d399;
+}
+
+/* Content Grid */
+.vyan-content-grid {
+  display: grid;
+  grid-template-columns: 250px 1fr 280px;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+/* Panels */
+.vyan-panel {
+  background: #151a23;
+  border-radius: 12px;
+  padding: 1.25rem;
+  border: 1px solid #1e2530;
+}
+
+.vyan-panel-header {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: #34d399;
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.vyan-panel-title {
+  font-size: 0.813rem;
+  font-weight: 700;
+  color: #9ca3af;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 1rem;
+}
+
+.vyan-subtitle {
+  font-size: 0.75rem;
+  color: #6b7280;
+  font-weight: 500;
+}
+
+/* Left Sidebar */
+.vyan-sidebar-left .vyan-panel {
+  margin-bottom: 1.5rem;
+}
+
+.vyan-dna-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.vyan-dna-item {
+  padding: 0.75rem;
+  background: #0a0e14;
+  border-radius: 6px;
+  border: 1px solid #1e2530;
+}
+
+.vyan-dna-label {
+  font-size: 0.75rem;
+  color: #6b7280;
+  margin-bottom: 0.25rem;
+}
+
+.vyan-dna-value {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #f3f4f6;
+}
+
+.vyan-dna-value.threat {
+  color: #f59e0b;
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+/* Attack Panel */
+.attack-panel {
+  margin-bottom: 1.5rem;
+}
+
+.vyan-donut-container {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 1rem;
+}
+
+.vyan-donut {
+  width: 200px;
+  height: 200px;
+}
+
+.vyan-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.vyan-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.813rem;
+}
+
+.vyan-legend-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.vyan-legend-text {
+  color: #9ca3af;
+  flex: 1;
+}
+
+/* Direction Panel */
+.vyan-direction-container {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  gap: 1rem;
+}
+
+.vyan-direction-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.vyan-direction-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #9ca3af;
+}
+
+.vyan-direction-circle {
+  width: 80px;
+  height: 80px;
+}
+
+.vyan-direction-percent {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #f3f4f6;
+}
+
+/* Right Sidebar */
+.vyan-sidebar-right .vyan-panel {
+  margin-bottom: 1.5rem;
+}
+
+/* Predictions */
+.vyan-predictions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.vyan-pred-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.vyan-pred-name {
+  font-size: 0.813rem;
+  color: #9ca3af;
+  min-width: 100px;
+  flex-shrink: 0;
+}
+
+.vyan-pred-bar {
+  flex: 1;
+  height: 8px;
+  background: #1e2530;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.vyan-pred-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #34d399, #10b981);
+  border-radius: 4px;
+  transition: width 0.3s ease;
+}
+
+.vyan-pred-value {
+  font-size: 0.813rem;
+  font-weight: 700;
+  color: #34d399;
+  min-width: 35px;
+  text-align: right;
+}
+
+/* Counter Panel */
+.vyan-counter-main {
+  font-size: 0.875rem;
+  color: #f3f4f6;
+  margin-bottom: 0.5rem;
+  line-height: 1.5;
+}
+
+.vyan-confidence {
+  font-size: 0.813rem;
+  color: #34d399;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+.vyan-weaknesses {
+  padding: 0.75rem;
+  background: #0a0e14;
+  border-radius: 6px;
+  border: 1px solid #1e2530;
+}
+
+.vyan-weakness-title {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #f59e0b;
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.vyan-weakness-item {
+  font-size: 0.813rem;
+  color: #9ca3af;
+  margin-bottom: 0.25rem;
+  line-height: 1.4;
+}
+
+/* Heatmap */
+.vyan-heatmap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.vyan-heat-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem;
+  background: #0a0e14;
+  border-radius: 4px;
+}
+
+.vyan-heat-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.vyan-heat-name {
+  font-size: 0.813rem;
+  color: #9ca3af;
+  flex: 1;
+}
+
+.vyan-heat-value {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: #f3f4f6;
+}
+
+/* Live Events */
+.vyan-live-events {
+  background: #151a23;
+  border-radius: 12px;
+  padding: 1.25rem;
+  border: 1px solid #1e2530;
+  margin-bottom: 1.5rem;
+}
+
+.vyan-events-header {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: #ef4444;
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.vyan-tap-info {
+  font-size: 0.75rem;
+  color: #6b7280;
+  font-weight: 500;
+}
+
+.vyan-event-btns {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.vyan-event-btn {
+  padding: 0.75rem 1rem;
+  background: #1e2530;
+  border: 1px solid #2a2f3e;
+  border-radius: 8px;
+  font-size: 0.813rem;
+  font-weight: 600;
+  color: #f3f4f6;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.vyan-event-btn:hover {
+  background: #34d399;
+  color: #0a0e14;
+  border-color: #34d399;
+  transform: translateY(-2px);
+}
+
+.vyan-action-btns {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.5rem;
+}
+
+.vyan-action-btn {
+  padding: 0.5rem;
+  background: #0a0e14;
+  border: 1px solid #1e2530;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #9ca3af;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.vyan-action-btn:hover {
+  background: #1e2530;
+  color: #34d399;
+  border-color: #34d399;
+}
+
+/* Bottom Section */
+.vyan-bottom-section {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+/* Momentum */
+.vyan-momentum {
+  background: #151a23;
+  border-radius: 12px;
+  padding: 1.25rem;
+  border: 1px solid #1e2530;
+}
+
+.vyan-momentum-graph {
+  width: 100%;
+  height: 100px;
+  margin: 1rem 0;
+}
+
+.vyan-momentum-legend {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  margin-bottom: 0.5rem;
+  font-size: 0.813rem;
+  color: #9ca3af;
+}
+
+.vyan-legend-dot.green {
+  background: #34d399;
+}
+
+.vyan-legend-dot.red {
+  background: #ef4444;
+}
+
+.vyan-time-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  color: #6b7280;
+}
+
+/* Tactical */
+.vyan-tactical {
+  background: #151a23;
+  border-radius: 12px;
+  padding: 1.25rem;
+  border: 1px solid #1e2530;
+}
+
+.vyan-send-info {
+  font-size: 0.75rem;
+  color: #6b7280;
+  font-weight: 500;
+}
+
+.vyan-tactical-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin: 1rem 0;
+}
+
+.vyan-tactical-card {
+  padding: 1rem;
+  border-radius: 8px;
+  border: 1px solid #1e2530;
+}
+
+.vyan-tactical-card.force {
+  background: rgba(52, 211, 153, 0.1);
+  border-color: rgba(52, 211, 153, 0.3);
+}
+
+.vyan-tactical-card.avoid {
+  background: rgba(239, 68, 68, 0.1);
+  border-color: rgba(239, 68, 68, 0.3);
+}
+
+.vyan-tactical-card.best {
+  background: rgba(59, 130, 246, 0.1);
+  border-color: rgba(59, 130, 246, 0.3);
+}
+
+.vyan-card-header {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #34d399;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 0.5rem;
+}
+
+.vyan-tactical-card.avoid .vyan-card-header {
+  color: #f87171;
+}
+
+.vyan-tactical-card.best .vyan-card-header {
+  color: #60a5fa;
+}
+
+.vyan-card-body {
+  font-size: 0.813rem;
+  color: #d1d5db;
+  line-height: 1.5;
+}
+
+.vyan-opportunity {
+  margin-top: 0.75rem;
+  padding: 0.5rem;
+  background: #0a0e14;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  color: #f59e0b;
+  line-height: 1.4;
+}
+
+.vyan-send-btn {
+  width: 100%;
+  padding: 0.75rem;
+  background: #34d399;
+  color: #0a0e14;
+  font-size: 0.875rem;
+  font-weight: 700;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.vyan-send-btn:hover {
+  background: #10b981;
+  transform: translateY(-2px);
+}
+
+/* Live Stats */
+.vyan-live-stats {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.vyan-stat {
+  background: #151a23;
+  border-radius: 12px;
+  padding: 1rem;
+  border: 1px solid #1e2530;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.vyan-stat-icon {
+  font-size: 1.5rem;
+}
+
+.vyan-stat-value {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #f3f4f6;
+}
+
+.vyan-stat-label {
+  font-size: 0.75rem;
+  color: #9ca3af;
+  text-align: center;
+}
+
+/* Full Report */
+.vyan-full-report {
+  display: flex;
+  justify-content: center;
+}
+
+.vyan-report-btn {
+  padding: 1rem 2rem;
+  background: #1e2530;
+  color: #34d399;
+  font-size: 0.875rem;
+  font-weight: 700;
+  border: 2px solid #34d399;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.vyan-report-btn:hover {
+  background: #34d399;
+  color: #0a0e14;
+  transform: scale(1.05);
+}
+
+/* Loading State */
+.analysis-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #0a0e14;
+}
+
+.loading {
+  text-align: center;
+  color: #9ca3af;
+}
+
+.spinner {
+  width: 50px;
+  height: 50px;
+  border: 4px solid #1e2530;
+  border-top-color: #34d399;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin: 0 auto 1rem;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Responsive */
+@media (max-width: 1400px) {
+  .vyan-content-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .vyan-sidebar-left,
+  .vyan-sidebar-right {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1rem;
+  }
+
+  .vyan-bottom-section {
+    grid-template-columns: 1fr;
+  }
+
+  .vyan-tactical-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .vyan-video-info {
+    position: static;
+    margin-top: 1rem;
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 768px) {
+  .vyan-match-header {
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .vyan-event-btns {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .vyan-action-btns {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .vyan-live-stats {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .vyan-video-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .vyan-insights-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .vyan-score-left,
+  .vyan-score-right {
+    font-size: 3rem;
+  }
+}

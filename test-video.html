@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Test</title>
+    <style>
+        body {
+            background: #0a0e14;
+            color: #fff;
+            font-family: Arial, sans-serif;
+            padding: 2rem;
+        }
+        video {
+            width: 100%;
+            max-width: 800px;
+            background: #000;
+            border: 2px solid #34d399;
+            border-radius: 8px;
+        }
+        .info {
+            margin-top: 1rem;
+            padding: 1rem;
+            background: #151a23;
+            border-radius: 8px;
+            max-width: 800px;
+        }
+        .error {
+            color: #ef4444;
+        }
+        .success {
+            color: #34d399;
+        }
+        button {
+            margin: 0.5rem 0.5rem 0 0;
+            padding: 0.5rem 1rem;
+            background: #34d399;
+            color: #0a0e14;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        button:hover {
+            background: #10b981;
+        }
+    </style>
+</head>
+<body>
+    <h1>🎥 Video Test Page</h1>
+    
+    <div>
+        <button onclick="testURL1()">Test URL 1: /results/</button>
+        <button onclick="testURL2()">Test URL 2: /api/video/</button>
+        <button onclick="testURL3()">Test URL 3: Direct File</button>
+    </div>
+
+    <div style="margin-top: 1rem;">
+        <video id="testVideo" controls crossorigin="anonymous">
+            <source id="videoSource" src="" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+    </div>
+
+    <div class="info">
+        <h3>Test Results:</h3>
+        <div id="results"></div>
+    </div>
+
+    <script>
+        const jobId = '0483188f-9e2c-45f2-afbf-0e6fc11876ce';
+        const filename = `${jobId}_annotated.mp4`;
+        
+        const video = document.getElementById('testVideo');
+        const source = document.getElementById('videoSource');
+        const results = document.getElementById('results');
+
+        function log(message, isError = false) {
+            const p = document.createElement('p');
+            p.className = isError ? 'error' : 'success';
+            p.textContent = `${new Date().toLocaleTimeString()}: ${message}`;
+            results.appendChild(p);
+        }
+
+        function testURL1() {
+            const url = `http://localhost:8000/results/${filename}`;
+            log(`Testing: ${url}`);
+            source.src = url;
+            video.load();
+        }
+
+        function testURL2() {
+            const url = `http://localhost:8000/api/video/${filename}`;
+            log(`Testing: ${url}`);
+            source.src = url;
+            video.load();
+        }
+
+        function testURL3() {
+            const url = `http://localhost:8000/results/${jobId}_annotated.mp4`;
+            log(`Testing: ${url}`);
+            source.src = url;
+            video.load();
+        }
+
+        video.addEventListener('loadedmetadata', () => {
+            log(`✅ Video loaded! Duration: ${video.duration}s, Size: ${video.videoWidth}x${video.videoHeight}`);
+        });
+
+        video.addEventListener('error', (e) => {
+            const error = video.error;
+            let errorMsg = 'Unknown error';
+            if (error) {
+                switch(error.code) {
+                    case 1: errorMsg = 'MEDIA_ERR_ABORTED - Video loading aborted'; break;
+                    case 2: errorMsg = 'MEDIA_ERR_NETWORK - Network error'; break;
+                    case 3: errorMsg = 'MEDIA_ERR_DECODE - Decoding error'; break;
+                    case 4: errorMsg = 'MEDIA_ERR_SRC_NOT_SUPPORTED - Format not supported'; break;
+                }
+            }
+            log(`❌ Error: ${errorMsg}`, true);
+        });
+
+        video.addEventListener('canplay', () => {
+            log('✅ Video can play now!');
+        });
+
+        // Auto-test first URL
+        log('Starting automatic test...');
+        setTimeout(() => testURL1(), 1000);
+    </script>
+</body>
+</html>

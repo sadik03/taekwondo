@@ -1,0 +1,328 @@
+{
+  "version": "1.0",
+  "description": "Rule-based thresholds for Taekwondo technique analysis",
+  
+  "kicks": {
+    "front_kick": {
+      "name": "Front Kick (Ap Chagi)",
+      "criteria": {
+        "kick_height": {
+          "excellent": 0.4,
+          "good": 0.3,
+          "acceptable": 0.2,
+          "description": "Kick foot should be at or above hip level"
+        },
+        "knee_angle_chamber": {
+          "excellent": [80, 100],
+          "good": [70, 110],
+          "acceptable": [60, 120],
+          "description": "Knee angle during chamber position"
+        },
+        "support_leg_straight": {
+          "excellent": [170, 180],
+          "good": [160, 180],
+          "acceptable": [150, 180],
+          "description": "Supporting leg should be straight"
+        },
+        "balance_score": {
+          "excellent": 0.8,
+          "good": 0.6,
+          "acceptable": 0.4,
+          "description": "Hip should be centered over support ankle"
+        }
+      }
+    },
+    
+    "roundhouse_kick": {
+      "name": "Roundhouse Kick (Dollyo Chagi)",
+      "criteria": {
+        "kick_height": {
+          "excellent": 0.45,
+          "good": 0.35,
+          "acceptable": 0.25,
+          "description": "Kick foot should be at or above hip level"
+        },
+        "hip_rotation": {
+          "excellent": [40, 60],
+          "good": [30, 70],
+          "acceptable": [20, 80],
+          "description": "Hip rotation angle from starting position"
+        },
+        "chamber_knee_angle": {
+          "excellent": [85, 95],
+          "good": [75, 105],
+          "acceptable": [65, 115],
+          "description": "Knee angle at chamber (should be ~90 degrees)"
+        },
+        "support_leg_pivot": {
+          "excellent": [160, 180],
+          "good": [150, 180],
+          "acceptable": [140, 180],
+          "description": "Support foot should pivot (leg mostly straight)"
+        }
+      }
+    },
+    
+    "side_kick": {
+      "name": "Side Kick (Yop Chagi)",
+      "criteria": {
+        "kick_height": {
+          "excellent": 0.4,
+          "good": 0.3,
+          "acceptable": 0.2,
+          "description": "Kick foot at or above hip level"
+        },
+        "hip_angle": {
+          "excellent": [80, 100],
+          "good": [70, 110],
+          "acceptable": [60, 120],
+          "description": "Hip flexion angle during kick"
+        },
+        "kick_extension": {
+          "excellent": [160, 180],
+          "good": [150, 180],
+          "acceptable": [140, 180],
+          "description": "Leg should be fully extended at impact"
+        },
+        "body_lean": {
+          "excellent": [20, 40],
+          "good": [15, 45],
+          "acceptable": [10, 50],
+          "description": "Body lean angle for balance and power"
+        }
+      }
+    },
+    
+    "back_kick": {
+      "name": "Back Kick (Dwi Chagi)",
+      "criteria": {
+        "kick_height": {
+          "excellent": 0.4,
+          "good": 0.3,
+          "acceptable": 0.2,
+          "description": "Kick foot at or above hip level"
+        },
+        "hip_extension": {
+          "excellent": [170, 190],
+          "good": [160, 200],
+          "acceptable": [150, 210],
+          "description": "Hip extension at full kick"
+        },
+        "knee_extension": {
+          "excellent": [170, 180],
+          "good": [160, 180],
+          "acceptable": [150, 180],
+          "description": "Knee should be fully extended"
+        },
+        "balance_score": {
+          "excellent": 0.7,
+          "good": 0.5,
+          "acceptable": 0.3,
+          "description": "Maintain balance during back kick"
+        }
+      }
+    },
+    
+    "axe_kick": {
+      "name": "Axe Kick (Naeryo Chagi)",
+      "criteria": {
+        "kick_height": {
+          "excellent": 0.5,
+          "good": 0.4,
+          "acceptable": 0.3,
+          "description": "Leg should go above head height"
+        },
+        "leg_straight": {
+          "excellent": [170, 180],
+          "good": [160, 180],
+          "acceptable": [150, 180],
+          "description": "Kicking leg should be straight during ascent"
+        },
+        "hip_flexibility": {
+          "excellent": [100, 130],
+          "good": [90, 140],
+          "acceptable": [80, 150],
+          "description": "Hip angle showing flexibility"
+        },
+        "balance_score": {
+          "excellent": 0.75,
+          "good": 0.6,
+          "acceptable": 0.45,
+          "description": "Strong balance required"
+        }
+      }
+    }
+  },
+  
+  "punches": {
+    "straight_punch": {
+      "name": "Straight Punch (Jireugi)",
+      "criteria": {
+        "arm_extension": {
+          "excellent": [165, 180],
+          "good": [155, 180],
+          "acceptable": [145, 180],
+          "description": "Arm should be fully extended at impact"
+        },
+        "elbow_alignment": {
+          "excellent": [170, 180],
+          "good": [160, 180],
+          "acceptable": [150, 180],
+          "description": "Elbow should align with shoulder and wrist"
+        },
+        "shoulder_rotation": {
+          "excellent": [15, 30],
+          "good": [10, 35],
+          "acceptable": [5, 40],
+          "description": "Shoulder rotation for power"
+        },
+        "hip_alignment": {
+          "excellent": [0, 10],
+          "good": [0, 15],
+          "acceptable": [0, 20],
+          "description": "Hips should be level"
+        }
+      }
+    }
+  },
+  
+  "stances": {
+    "front_stance": {
+      "name": "Front Stance (Ap Seogi)",
+      "criteria": {
+        "front_knee_angle": {
+          "excellent": [90, 110],
+          "good": [85, 115],
+          "acceptable": [80, 120],
+          "description": "Front knee bent at ~90-110 degrees"
+        },
+        "back_leg_straight": {
+          "excellent": [170, 180],
+          "good": [165, 180],
+          "acceptable": [160, 180],
+          "description": "Back leg should be straight"
+        },
+        "stance_width": {
+          "excellent": [0.3, 0.4],
+          "good": [0.25, 0.45],
+          "acceptable": [0.2, 0.5],
+          "description": "Normalized distance between feet"
+        },
+        "hip_level": {
+          "excellent": [0, 0.02],
+          "good": [0, 0.04],
+          "acceptable": [0, 0.06],
+          "description": "Hips should be level (minimal tilt)"
+        }
+      }
+    },
+    
+    "back_stance": {
+      "name": "Back Stance (Dwi Seogi)",
+      "criteria": {
+        "front_knee_angle": {
+          "excellent": [160, 175],
+          "good": [155, 180],
+          "acceptable": [150, 180],
+          "description": "Front leg slightly bent"
+        },
+        "back_knee_angle": {
+          "excellent": [100, 120],
+          "good": [95, 125],
+          "acceptable": [90, 130],
+          "description": "Back knee bent for weight distribution"
+        },
+        "weight_distribution": {
+          "excellent": [0.6, 0.7],
+          "good": [0.55, 0.75],
+          "acceptable": [0.5, 0.8],
+          "description": "60-70% weight on back leg"
+        },
+        "hip_level": {
+          "excellent": [0, 0.02],
+          "good": [0, 0.04],
+          "acceptable": [0, 0.06],
+          "description": "Hips should be level"
+        }
+      }
+    },
+    
+    "horse_stance": {
+      "name": "Horse Stance (Juchum Seogi)",
+      "criteria": {
+        "knee_angle_left": {
+          "excellent": [90, 100],
+          "good": [85, 105],
+          "acceptable": [80, 110],
+          "description": "Left knee bent at ~90 degrees"
+        },
+        "knee_angle_right": {
+          "excellent": [90, 100],
+          "good": [85, 105],
+          "acceptable": [80, 110],
+          "description": "Right knee bent at ~90 degrees"
+        },
+        "stance_width": {
+          "excellent": [0.4, 0.5],
+          "good": [0.35, 0.55],
+          "acceptable": [0.3, 0.6],
+          "description": "Wide stance, about shoulder width x2"
+        },
+        "hip_level": {
+          "excellent": [0, 0.01],
+          "good": [0, 0.02],
+          "acceptable": [0, 0.03],
+          "description": "Hips perfectly level"
+        },
+        "balance_score": {
+          "excellent": 0.9,
+          "good": 0.8,
+          "acceptable": 0.7,
+          "description": "Excellent balance required"
+        }
+      }
+    }
+  },
+  
+  "forms": {
+    "general_form": {
+      "name": "General Poomsae/Form",
+      "criteria": {
+        "technique_consistency": {
+          "excellent": 0.9,
+          "good": 0.8,
+          "acceptable": 0.7,
+          "description": "Consistency across similar techniques"
+        },
+        "timing": {
+          "excellent": 0.9,
+          "good": 0.8,
+          "acceptable": 0.7,
+          "description": "Proper timing between movements"
+        },
+        "balance_consistency": {
+          "excellent": 0.85,
+          "good": 0.75,
+          "acceptable": 0.65,
+          "description": "Maintain balance throughout form"
+        },
+        "power_display": {
+          "excellent": 0.8,
+          "good": 0.7,
+          "acceptable": 0.6,
+          "description": "Demonstration of power in techniques"
+        }
+      }
+    }
+  },
+  
+  "scoring_weights": {
+    "technique_accuracy": 0.4,
+    "balance": 0.2,
+    "power_speed": 0.2,
+    "form_consistency": 0.2
+  },
+  
+  "visibility_threshold": 0.5,
+  "min_detection_rate": 0.7
+}
