@@ -1,103 +1,477 @@
+/* UploadPage - Professional VYAN-X Style */
+
 .upload-page {
-  animation: fadeIn 0.4s ease;
+  background: #0a0e14;
+  color: #e5e7eb;
+  min-height: 100vh;
+  padding: 2rem;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+  animation: fadeIn 0.5s ease;
 }
 
-/* Upload Area */
-.upload-area {
-  background: var(--bg-secondary);
-  border: 2px dashed var(--border);
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Header */
+.upload-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.upload-title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #f3f4f6;
+  margin-bottom: 0.5rem;
+  background: linear-gradient(135deg, #34d399, #3b82f6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.upload-subtitle {
+  font-size: 1rem;
+  color: #9ca3af;
+}
+
+/* Analysis Type Selector */
+.analysis-type-selector {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  margin-bottom: 2rem;
+}
+
+.type-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.875rem 1.5rem;
+  background: #151a23;
+  border: 2px solid #1e2530;
   border-radius: 12px;
-  padding: 4rem 2rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: #9ca3af;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.type-btn:hover:not(:disabled) {
+  border-color: #34d399;
+  color: #34d399;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(52, 211, 153, 0.2);
+}
+
+.type-btn.active {
+  background: linear-gradient(135deg, rgba(52, 211, 153, 0.1), rgba(59, 130, 246, 0.1));
+  border-color: #34d399;
+  color: #34d399;
+}
+
+.type-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Upload Container */
+.upload-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+.upload-section,
+.athlete-info-section {
+  background: #151a23;
+  border-radius: 12px;
+  padding: 1.5rem;
+  border: 1px solid #1e2530;
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #f3f4f6;
+  margin-bottom: 1.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Upload Dropzone */
+.upload-dropzone {
+  background: #0a0e14;
+  border: 2px dashed #2a2f3e;
+  border-radius: 12px;
+  padding: 3rem 2rem;
   text-align: center;
   cursor: pointer;
   transition: all 0.3s;
-  margin-bottom: 2rem;
+  position: relative;
+  overflow: hidden;
 }
 
-.upload-area:hover {
-  border-color: var(--accent);
-  background: var(--bg-tertiary);
+.upload-dropzone::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(52, 211, 153, 0.1);
+  transition: all 0.6s;
+}
+
+.upload-dropzone:hover::before {
+  width: 400px;
+  height: 400px;
+}
+
+.upload-dropzone:hover {
+  border-color: #34d399;
+  background: rgba(52, 211, 153, 0.05);
 }
 
 .upload-icon {
-  width: 64px;
-  height: 64px;
-  margin: 0 auto 1.5rem;
-  border-radius: 50%;
-  background: linear-gradient(135deg, rgba(99, 102, 241, 0.2), rgba(168, 85, 247, 0.2));
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--accent);
+  color: #34d399;
+  margin-bottom: 1rem;
+  animation: float 3s ease-in-out infinite;
 }
 
-.upload-area h3 {
-  font-size: 1.25rem;
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.upload-text {
+  font-size: 1.125rem;
   font-weight: 600;
-  color: var(--text-primary);
+  color: #f3f4f6;
   margin-bottom: 0.5rem;
 }
 
-.upload-area p {
-  color: var(--text-secondary);
-  font-size: 0.9375rem;
-}
-
-/* Preview */
-.preview {
-  background: var(--bg-secondary);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  overflow: hidden;
-  margin-bottom: 2rem;
-}
-
-.video-preview {
-  width: 100%;
-  max-height: 600px;
-  object-fit: contain;
-  background: #000;
-}
-
-.file-info {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  padding: 1.5rem;
-  border-top: 1px solid var(--border);
-}
-
-.file-info svg {
-  color: var(--accent);
-}
-
-.file-details {
-  flex: 1;
-}
-
-.file-name {
-  font-weight: 500;
-  color: var(--text-primary);
-  margin-bottom: 0.25rem;
-}
-
-.file-size {
+.upload-hint {
   font-size: 0.875rem;
-  color: var(--text-secondary);
+  color: #6b7280;
+}
+
+/* Video Preview Container */
+.video-preview-container {
+  position: relative;
+  background: #000;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 2px solid #1e2530;
+}
+
+.preview-video {
+  width: 100%;
+  height: auto;
+  max-height: 400px;
+  display: block;
+  object-fit: contain;
 }
 
 .clear-btn {
-  background: var(--bg-tertiary);
-  border: 1px solid var(--border);
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: rgba(239, 68, 68, 0.9);
+  border: none;
+  color: #fff;
   padding: 0.5rem;
-  border-radius: 6px;
+  border-radius: 50%;
   cursor: pointer;
-  color: var(--text-secondary);
   transition: all 0.2s;
+  backdrop-filter: blur(10px);
+  z-index: 10;
 }
 
 .clear-btn:hover {
-  background: #ef4444;
+  background: #dc2626;
+  transform: scale(1.1) rotate(90deg);
+}
+
+.file-info {
+  padding: 1rem;
+  background: #151a23;
+  border-top: 1px solid #1e2530;
+}
+
+.file-name {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #f3f4f6;
+  margin-bottom: 0.25rem;
+  word-break: break-all;
+}
+
+.file-size {
+  font-size: 0.75rem;
+  color: #9ca3af;
+}
+
+/* Athlete Form */
+.athlete-form {
+  background: #0a0e14;
+  border-radius: 12px;
+  padding: 1.5rem;
+  border: 1px solid #1e2530;
+  margin-bottom: 1.5rem;
+  animation: slideIn 0.4s ease;
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.athlete-form.opponent {
+  border-color: rgba(239, 68, 68, 0.3);
+}
+
+.form-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #1e2530;
+}
+
+.athlete-badge {
+  padding: 0.375rem 0.875rem;
+  border-radius: 6px;
+  font-size: 0.813rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.athlete-badge.primary {
+  background: rgba(59, 130, 246, 0.1);
+  color: #3b82f6;
+  border: 1px solid rgba(59, 130, 246, 0.3);
+}
+
+.athlete-badge.opponent {
+  background: rgba(239, 68, 68, 0.1);
+  color: #ef4444;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+.role-badge {
+  padding: 0.25rem 0.75rem;
+  background: rgba(52, 211, 153, 0.1);
+  color: #34d399;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.role-badge.opponent {
+  background: rgba(239, 68, 68, 0.1);
+  color: #f87171;
+}
+
+/* Form Grid */
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.form-group.full-width {
+  grid-column: 1 / -1;
+}
+
+.form-group label {
+  font-size: 0.813rem;
+  font-weight: 600;
+  color: #9ca3af;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.form-input,
+.form-select {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  background: #151a23;
+  border: 1px solid #1e2530;
+  border-radius: 8px;
+  color: #f3f4f6;
+  font-size: 0.9375rem;
+  transition: all 0.2s;
+}
+
+.form-input:focus,
+.form-select:focus {
+  outline: none;
+  border-color: #34d399;
+  background: #0a0e14;
+  box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.1);
+}
+
+.form-input:disabled,
+.form-select:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.form-input::placeholder {
+  color: #6b7280;
+}
+
+/* Progress Section */
+.progress-section {
+  background: #151a23;
+  border-radius: 12px;
+  padding: 1.5rem;
+  border: 1px solid #1e2530;
+  margin-bottom: 2rem;
+  animation: slideUp 0.4s ease;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.progress-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.progress-stage {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: #34d399;
+}
+
+.progress-percent {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #f3f4f6;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 8px;
+  background: #1e2530;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #34d399, #3b82f6);
+  border-radius: 4px;
+  transition: width 0.3s ease;
+  animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: -100% 0; }
+  100% { background-position: 100% 0; }
+}
+
+/* Actions */
+.upload-actions {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.analyze-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 1rem 2.5rem;
+  background: linear-gradient(135deg, #34d399, #10b981);
+  color: #0a0e14;
+  border: none;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  box-shadow: 0 4px 12px rgba(52, 211, 153, 0.3);
+}
+
+.analyze-btn:hover:not(:disabled) {
+  background: linear-gradient(135deg, #10b981, #059669);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(52, 211, 153, 0.4);
+}
+
+.analyze-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.spinner-small {
+  width: 20px;
+  height: 20px;
+  border: 3px solid rgba(10, 14, 20, 0.3);
+  border-top-color: #0a0e14;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .upload-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .upload-page {
+    padding: 1rem;
+  }
+
+  .analysis-type-selector {
+    flex-direction: column;
+  }
+
+  .type-btn {
+    width: 100%;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .upload-title {
+    font-size: 1.5rem;
+  }
+}
   border-color: #ef4444;
   color: white;
 }

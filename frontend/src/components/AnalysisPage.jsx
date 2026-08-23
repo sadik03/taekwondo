@@ -73,6 +73,33 @@ function AnalysisPage({ results, video, onNavigate, jobId }) {
     )
   }
 
+  // Extract athlete data from API response
+  const athlete1Data = analysisData?.athlete1 || {
+    name: 'ATHLETE 1',
+    age: 24,
+    weight: '68kg',
+    country: 'IND'
+  }
+
+  const athlete2Data = analysisData?.athlete2 || {
+    name: 'ATHLETE 2',
+    age: 26,
+    weight: '68kg',
+    country: 'IND'
+  }
+
+  // Generate initials for avatars
+  const getInitials = (name) => {
+    const parts = name.split(' ')
+    if (parts.length >= 2) {
+      return parts[0][0] + parts[1][0]
+    }
+    return name.substring(0, 2)
+  }
+
+  const athlete1Initials = getInitials(athlete1Data.name)
+  const athlete2Initials = getInitials(athlete2Data.name)
+
   return (
     <div className="vyan-dashboard">
       {/* Top Bar */}
@@ -92,11 +119,16 @@ function AnalysisPage({ results, video, onNavigate, jobId }) {
       {/* Match Score Header */}
       <div className="vyan-match-header">
         <div className="vyan-athlete left">
-          <img src="https://ui-avatars.com/api/?name=AK&background=3b82f6&color=fff&size=70" alt="Athlete" />
+          <img 
+            src={`https://ui-avatars.com/api/?name=${encodeURIComponent(athlete1Initials)}&background=3b82f6&color=fff&size=70`} 
+            alt={athlete1Data.name} 
+          />
           <div className="vyan-athlete-info">
             <div className="vyan-athlete-label">MY ATHLETE</div>
-            <div className="vyan-athlete-name">ARJUN KUMAR</div>
-            <div className="vyan-athlete-meta">IND • Senior • 68kg</div>
+            <div className="vyan-athlete-name">{athlete1Data.name.toUpperCase()}</div>
+            <div className="vyan-athlete-meta">
+              {athlete1Data.country} • Age {athlete1Data.age} • {athlete1Data.weight}
+            </div>
           </div>
         </div>
 
@@ -112,10 +144,15 @@ function AnalysisPage({ results, video, onNavigate, jobId }) {
         <div className="vyan-athlete right">
           <div className="vyan-athlete-info">
             <div className="vyan-athlete-label opponent">OPPONENT</div>
-            <div className="vyan-athlete-name">RAHUL SINGH</div>
-            <div className="vyan-athlete-meta">IND • Senior • 68kg</div>
+            <div className="vyan-athlete-name">{athlete2Data.name.toUpperCase()}</div>
+            <div className="vyan-athlete-meta">
+              {athlete2Data.country} • Age {athlete2Data.age} • {athlete2Data.weight}
+            </div>
           </div>
-          <img src="https://ui-avatars.com/api/?name=RS&background=ef4444&color=fff&size=70" alt="Opponent" />
+          <img 
+            src={`https://ui-avatars.com/api/?name=${encodeURIComponent(athlete2Initials)}&background=ef4444&color=fff&size=70`} 
+            alt={athlete2Data.name} 
+          />
         </div>
       </div>
 
